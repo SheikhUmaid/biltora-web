@@ -49,7 +49,7 @@ const FAQ = [
   ['How do site managers log in?', 'In Biltora On-site the engineer adds the site manager with a phone number and 4-digit PIN. The manager taps "Login as Manager" and posts updates for their sites.'],
   ['What does the free plan include?', 'One project with every feature: updates, photos, voice notes, client requests, invite codes and site manager logins.'],
   ['How do I get unlimited projects?', 'Log in on this website with your Biltora On-site account and buy the Unlimited plan: ₹999 for 30 days, paid securely through Razorpay (UPI, cards, net banking). There is no auto-debit; renew whenever you like and extra days are added on.'],
-  ['What happens when my plan ends?', 'Nothing is lost. All your projects, updates and clients stay exactly as they are. You just can\'t create new projects beyond the free one until you renew.'],
+  ['What happens when my plan ends?', 'Nothing is deleted. One project, your most recent ongoing one, stays fully editable. The others become read-only: you and your clients can still open every update, photo and request, but nothing new can be added until you renew. The app reminds you 3 days before the plan ends.'],
 ];
 
 export default function Landing({ user }) {

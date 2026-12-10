@@ -127,7 +127,20 @@ export default function Account({ user, onLogout: clearSession }) {
                     {plan.active ? 'projects created' : `of ${projects.freeLimit} free project${projects.freeLimit === 1 ? '' : 's'} used`}
                   </span>
                 </div>
-                {!projects.canCreate && <p className="warn">You've reached the project limit. Upgrade to create more projects.</p>}
+                {projects.readOnly > 0 && (
+                  <p className="warn">
+                    {projects.readOnly} project{projects.readOnly === 1 ? ' is' : 's are'} read-only. Renew to make every project
+                    editable again. Nothing has been deleted.
+                  </p>
+                )}
+                {!projects.canCreate && projects.readOnly === 0 && (
+                  <p className="warn">You've reached the project limit. Upgrade to create more projects.</p>
+                )}
+                {plan.active && Date.parse(plan.expiresAt) - Date.now() < 3 * 86_400_000 && projects.used > projects.freeLimit && (
+                  <p className="warn">
+                    Your plan ends on {fmtDate(plan.expiresAt)}. After that, only {projects.freeLimit} project stays editable.
+                  </p>
+                )}
               </div>
 
               <div className="card dark">
